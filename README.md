@@ -3,7 +3,12 @@
 
 ### Tópicos
 - Sobre o Jogo
-- 
+- Regras
 ________________________
-### Sobre o Jogo
+#### Sobre o Jogo
 - Descrição
+
+________________________
+#### Regras
+  1. Regra 1
+  2. Regra 2
