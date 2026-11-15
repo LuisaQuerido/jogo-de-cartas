@@ -1,12 +1,17 @@
 # KillerCards
 ## por Luísa Querido e Leonardo Queiroz
 
+________________________
 ### Tópicos
 - Sobre o Jogo
-- Regras
+- Regras Principais (herdado do jogo UNO No Mercy)
+- Regras que serão alteradas ou criadas
+- Personagens
+- Guia de como jogar
+- Condições para o término do jogo
+
 ________________________
 #### Sobre o Jogo
-
 O KillerCards é uma variação do O UNO No Mercy, que é uma variação do UNO tradicional. Trata-se de um jogo de cartas no qual dois ou mais jogadores competem entre si, buscando superar seus adversários e evitar a própria eliminação.
 
 ________________________
@@ -31,7 +36,6 @@ ________________________
 
 ________________________
 #### Regras que serão alteradas ou criadas
-
 - **Carta 7**: Além de permitir que dois jogadores troquem suas mãos, todos deverão permanecer em silêncio. Quem falar deverá comprar mais três cartas.
 
   - Essa regra faz com que os jogadores fiquem mais atentos ao jogo, uma vez que qualquer pessoa que falar deverá comprar três cartas adicionais, o que poderá resultar em uma desvantagem.
@@ -46,7 +50,6 @@ ________________________
 
 ________________________
 #### Personagens
-
 Ao iniciar o jogo, os jogadores poderão escolher entre três personagens. Cada um deles oferece vantagens específicas durante a partida.
 
 - **Personagem 1:**
@@ -66,7 +69,6 @@ Ao iniciar o jogo, os jogadores poderão escolher entre três personagens. Cada 
 
 ________________________
 #### Guia de como jogar
-
 - O jogador deverá escolher uma carta para jogar.
 
 - O jogador poderá jogar uma carta se essa carta for uma carta especial, como por exemplo Wild Color Roulette e Skip Everyone, ou uma carta simples que tenha ou a mesma cor ou o mesmo número da carta que foi jogada anteriormente.
@@ -77,5 +79,4 @@ ________________________
 
 ________________________
 #### Condições para o término do jogo
-
 O jogo terminará quando um jogador conseguir se livrar de todas as cartas de sua mão ou quando eliminar todos os adversários, fazendo com que adquiram 25 ou mais cartas.
