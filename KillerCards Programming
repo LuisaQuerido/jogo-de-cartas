@@ -47,7 +47,7 @@ class Jogador{
 	personagens.add("Iris");
 	personagens.add("Cornélius");
 }
-ArrayList <String> lista_dos_jogadores = new ArrayList<>();
+static ArrayList <String> lista_dos_jogadores = new ArrayList<>();
     String personagem;
     int quantidade_cartas;
     String nome;
