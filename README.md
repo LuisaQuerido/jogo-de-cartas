@@ -1,7 +1,6 @@
 # KillerCards
 ## por Luísa Querido e Leonardo Queiroz
 
-________________________
 ### Tópicos
 - Sobre o Jogo
 - Regras Principais (herdado do jogo UNO No Mercy)
