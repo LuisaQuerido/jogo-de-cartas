@@ -1,4 +1,4 @@
-# Jogo de Cartas
+# KillerCards
 ## por Luísa Querido e Leonardo Queiroz
 
 ### Tópicos
