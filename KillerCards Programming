@@ -1,15 +1,14 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
 interface Jogo{
     public ArrayList <Jogador> iniciarJogo();
     
-    public void jogarTurno();
+    public void jogarTurno(Jogador jogador);
     
     public boolean jogoAcabou();
     
-    public static int criarNumeroAleatorio();
+    //public static int criarNumeroAleatorio();
 }
 
 
@@ -19,6 +18,17 @@ class JogoDeCarta implements Jogo{
     @Override
     public  ArrayList <Jogador> iniciarJogo(){
         
+        	Scanner op = new Scanner (System.in);
+	
+	//Os jogadores irão escrever seus nomes
+	Jogador j1 = new Jogador(op.nextLine());
+	Jogador j2 = new Jogador (op.nextLine());
+	Jogador j3 = new Jogador (op.nextLine());
+	
+        ArrayList <Jogador> jogadores = new ArrayList<>();
+        jogadores.add(j1);
+        jogadores.add(j2);
+        jogadores.add(j3);
         System.out.println("Sejam bem-vindos ao KillerCards. A seguir serão apresentadas as regras do jogo.");
         System.out.println("Regras principais:");
         System.out.println("1 - O número máximo de cartas que um jogador pode ter na mão é 24. Caso esse limite seja ultrapassado, o jogador será eliminado.");
@@ -31,9 +41,18 @@ class JogoDeCarta implements Jogo{
         System.out.println("8 - Carta 9 - Os jogadores deverão colocar suas mãos em cima do baralho o mais rápido possível. Quem for o último devrá comprar mais 3 cartas.");
         System.out.println("9 - No início de cada partida, os jogadores deverão escolher quais personagens irão assumir. Eles não podem escolher o mesmo personagem.");
         System.out.println("Os jogadores participantes são:");
-        Jogador.NomesJogadores(j1, j2, j3);
+        
+        
+        return jogadores;
     }
 
+
+
+    @Override
+    public void jogarTurno(Jogador jogador)
+    {
+        
+    }
 
 
     @Override
@@ -57,7 +76,7 @@ class Jogador{
 static ArrayList <String> lista_dos_jogadores = new ArrayList<>();
    
     private String personagem;
-    private int quantidade_cartas;
+    protected int quantidade_cartas;
     private String nome;
     
     public Jogador (String nome)
@@ -91,10 +110,6 @@ static ArrayList <String> lista_dos_jogadores = new ArrayList<>();
     }
     
     
-    public void setQuantidadeCartas()
-    {
-        
-    }
     
     public String getPersonagem(){
         return personagem;
@@ -114,11 +129,26 @@ static ArrayList <String> lista_dos_jogadores = new ArrayList<>();
         
     }
     
+    @Override
+    public String toString(){
+        return this.nome;
+    }
+        
+    
 }
 
 
-/*
+
 class Dante extends Jogador {
+    
+    public Dante (String nome)
+    {
+        super(nome);
+    }
+    
+    public void adicionarRegra(){
+        quantidade_cartas =5;
+    }
     
     
     public void contarHistoria(){
@@ -128,11 +158,21 @@ class Dante extends Jogador {
         System.out.println("O jogador começa com 5 cartas ao invés de 7.");
     }
     
-}*/
+}
 
 
-/*
+
 class Iris extends Jogador {
+    
+    
+    public Iris (String nome)
+    {
+        super(nome);
+    }
+    
+    public void adicionarRegra(){
+        quantidade_cartas =7;
+    }
     
     public void contarHistoria(){
         System.out.println("Nome: Iris");
@@ -143,7 +183,16 @@ class Iris extends Jogador {
 }
 
 
-class Cornélius extends Jogador {
+class Cornelius extends Jogador {
+    
+    public Cornelius (String nome)
+    {
+        super(nome);
+    }
+    
+    public void adicionarRegra(){
+        quantidade_cartas =7;
+    }
     
     public void contarHistoria(){
         System.out.println("Nome: Cornélius");
@@ -152,20 +201,14 @@ class Cornélius extends Jogador {
         System.out.println("O jogador consegue eliminar 3 cartas caso chegue a 25 ou mais uma vez por partida.");
         //caso a eliminação das 3 cartas ainda resulte em um número maior que 24, então o jogador será eliminado
     }
-}*/
+}
 
 
 public class Main
 {
 	public static void main(String[] args) {
-	Scanner op = new Scanner (System.in);
-	
-	
-	
-	//Os jogadores irão escrever seus nomes
-	Jogador j1 = new Jogador(op.nextLine());
-	Jogador j2 = new Jogador (op.nextLine());
-	Jogador j3 = new Jogador (op.nextLine());
+	    
+
 	///criar um método exception no caso do usuário digitar um valor diferente de {0,1,2}
     /*j1.setPersonagem(op.nextInt());
     j2.setPersonagem(op.nextInt());
@@ -176,10 +219,20 @@ public class Main
 System.out.println(j1.getPersonagem());
 System.out.println(j2.getPersonagem());
 	System.out.println(j3.getPersonagem());*/
-		JogoDeCarta jc = new JogoDeCarta();
+	
 
+JogoDeCarta jc = new JogoDeCarta ();
+System.out.println(jc.iniciarJogo());
 	
-	Jogador.NomesJogadores(j1, j2, j3);
-	
+	Dante d = new Dante ("Dante");
+	d.adicionarRegra();
+	Iris i = new Iris ("Iris");
+	i.adicionarRegra();
+	Cornelius c = new Cornelius ("Cornélius");
+	c.adicionarRegra();
+	System.out.println("cartas = "+d.quantidade_cartas);
+	System.out.println("cartas = "+i.quantidade_cartas);
+	System.out.println("cartas = "+c.quantidade_cartas);
+
 	}
 }
