@@ -207,6 +207,7 @@ class Cornelius extends Jogador {
 public class Main
 {
 	public static void main(String[] args) {
+	    Scanner op = new Scanner (System.in);
 	    
 
 	///criar um método exception no caso do usuário digitar um valor diferente de {0,1,2}
@@ -222,17 +223,43 @@ System.out.println(j2.getPersonagem());
 	
 
 JogoDeCarta jc = new JogoDeCarta ();
-System.out.println(jc.iniciarJogo());
+//System.out.println(jc.iniciarJogo());
 	
-	Dante d = new Dante ("Dante");
-	d.adicionarRegra();
-	Iris i = new Iris ("Iris");
-	i.adicionarRegra();
+ArrayList <Jogador> jogador = jc.iniciarJogo()	;
+//System.out.println(jogador.get(0));
+
+Dante d = new Dante ("Dante");
+	
+	Iris I = new Iris ("Iris");
+	
 	Cornelius c = new Cornelius ("Cornélius");
-	c.adicionarRegra();
+	
+
+for(int i=0; i<3; i++)
+{
+    int a=op.nextInt();
+    jogador.get(i).setPersonagem(a);
+    if(a==0)
+    {
+        jogador.get(i).quantidade_cartas=5;
+    }
+    else{
+        jogador.get(i).quantidade_cartas=7;
+    }
+}
+
+
+for(int i=0; i<3; i++)
+{
+    System.out.println(jogador.get(i).getNome() + "-" + jogador.get(i).quantidade_cartas);
+}
+    
+
+
+/*	
 	System.out.println("cartas = "+d.quantidade_cartas);
 	System.out.println("cartas = "+i.quantidade_cartas);
 	System.out.println("cartas = "+c.quantidade_cartas);
-
+*/
 	}
 }
