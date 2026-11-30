@@ -1,13 +1,36 @@
-public class Personagem3 extends Jogador {
-
-    public Personagem3 (String nome) {
+class Personagem3 extends Jogador {
+    
+    {
+    quantidade_cartas=7;
+    }
+    
+    private int salvamento=1;
+    
+    public boolean usarSalvamento()
+    {
+        if(quantidade_cartas>24&&quantidade_cartas<28&&salvamento>0)
+        {
+            quantidade_cartas-=3;
+            salvamento--;
+            System.out.println("Três cartas foram eliminadas. Cartas restantes: " + quantidade_cartas);
+            return true;
+        }
+        return false;
+    }
+    
+    
+    public void getSalvamento(){
+        System.out.println("Salvamentos restantes: " + salvamento);
+    }
+    
+    
+    public Personagem3 (String nome)
+    {
         super(nome);
     }
-
-    public void adicionarRegra(){
-        quantidade_cartas = 7;
-    }
-
+    
+    
+    
     public void contarHistoria(){
         System.out.println("Nome: Cornélius");
         System.out.println("Descrição: Possui capacidade de se salvar em situações difíceis.");
