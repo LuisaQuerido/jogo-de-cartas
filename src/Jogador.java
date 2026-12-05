@@ -1,60 +1,154 @@
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.*;
 
-public class Jogador{
+class Jogador{
+    Scanner op = new Scanner (System.in);
+    
     ArrayList <String> personagens = new ArrayList<>();
-    {
-        personagens.add("Dante");
-        personagens.add("Iris");
-        personagens.add("Cornélius");
-    }
+	{
+	personagens.add("Dante");
+	personagens.add("Iris");
+	personagens.add("Cornélius");
+}
 
-    static ArrayList <String> lista_dos_jogadores = new ArrayList<>();
-
-    protected String personagem;
+static ArrayList <String> personagens_escolhidos = new ArrayList<>();
+   
+    private String personagem;
     protected int quantidade_cartas;
-    protected String nome;
-
-    public Jogador (String nome) {
+    private String nome;
+    String estrategia;
+    
+    
+    
+    //método construtor
+    public Jogador (String nome)
+    {
         this.nome = nome;
     }
+    
+    
+    
+       public String pensarEstrategia(String cartaAtual)
+{
+    String[] cartas_na_mesa = cartaAtual.split(" ");
 
-    public void setPersonagem (int idPersonagem) {
-        Scanner op1 = new Scanner (System.in);
-        int a = lista_dos_jogadores.size();
+    boolean possuiCartaValida = false;
 
-        if (a==0) {
-            this.personagem = personagens.get(idPersonagem);
-            lista_dos_jogadores.add(personagem);
-        } else {
-            while (lista_dos_jogadores.contains(personagens.get(idPersonagem))) {
-                System.out.println("O personagem desejado já foi escolhido. Selecione outro.");
-                idPersonagem=op1.nextInt();
-            }
+    // Primeiro: verificar se existe alguma carta válida.
+    for(int i = 0; i < cartas_mao.size(); i++)
+    {
+        String[] verificar = cartas_mao.get(i).split(" ");
 
-            this.personagem=personagens.get(idPersonagem);
-            lista_dos_jogadores.add(personagem);
+        if(cartas_na_mesa[0].equals(verificar[0]) ||
+           cartas_na_mesa[1].equals(verificar[1]))
+        {
+            possuiCartaValida = true;
+            break;
         }
-
     }
 
+    // Se não houver carta válida, encerra o método.
+    if(!possuiCartaValida)
+    {
+        System.out.println("Você não possui cartas válidas.");
+        return null;
+    }
+
+    // Segundo: solicitar uma carta ao jogador.
+    while(true)
+    {
+        System.out.println("Suas cartas: " + cartas_mao);
+        System.out.println("Qual carta você deseja jogar?");
+
+        String escolha = op.nextLine();
+
+        String[] carta_escolhida = escolha.split(" ");
+
+        // Verificar se a carta está na mão.
+        if(!cartas_mao.contains(escolha))
+        {
+            System.out.println("Você não possui essa carta.");
+            continue;
+        }
+
+        // Verificar se a carta pode ser jogada.
+        if(cartas_na_mesa[0].equals(carta_escolhida[0]) ||
+           cartas_na_mesa[1].equals(carta_escolhida[1]))
+        {
+            System.out.println("Carta válida!");
+            return escolha;
+        }
+        else
+        {
+            System.out.println("Carta inválida. Escolha outra.");
+        }
+    }
+}
+
+    
+    
+    public void aplicarEstrategia(String cartaAtual, ArrayList <String> baralho, ArrayList <String> cartas_na_mesa)
+    {
+        String escolha = pensarEstrategia(cartaAtual);
+        if(escolha!=null)
+        {
+            cartas_mao.remove(escolha);
+            cartas_na_mesa.add(escolha);
+        }
+        else{
+            int indice = new java.util.Random().nextInt(baralho.size());
+            cartas_mao.add(baralho.get(indice));
+            baralho.remove(indice);
+            
+      
+        }
+    }
+    
+    
+    
+    
+    public void setPersonagem(int idPersonagem) {
+    
+        //adicionar um método Exception 
+    while (personagens_escolhidos.contains(personagens.get(idPersonagem))) {
+        System.out.println("Opção inválida ou personagem já escolhido. Digite 0, 1 ou 2:");
+        idPersonagem = op.nextInt();
+    }
+
+    this.personagem = personagens.get(idPersonagem);
+    personagens_escolhidos.add(personagem);
+    
+
+}
+    
+    
     public String getPersonagem(){
         return personagem;
     }
-
-    public String getNome() {
+    
+    public String getNome()
+    {
         return nome;
     }
-
-    public static void NomesJogadores (Jogador a, Jogador b, Jogador c) {
-        System.out.println("Nome = " + a.nome);
-        System.out.println("Nome = " + b.nome);
-        System.out.println("Nome = " + c.nome);
+    
+    static public void NomesJogadores (Jogador a, Jogador b, Jogador c)
+    
+    {
+                    System.out.println("Nome = "+a);
+            System.out.println("Nome = "+b.nome);
+            System.out.println("Nome = "+c.nome);
+        
     }
-
+    
     @Override
     public String toString(){
         return this.nome;
     }
+        
+    
+    
+    
+    ArrayList <String> cartas_mao = new ArrayList<>();
 
+    
 }
+
