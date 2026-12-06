@@ -15,8 +15,7 @@ static ArrayList <String> personagens_escolhidos = new ArrayList<>();
     private String personagem;
     protected int quantidade_cartas;
     private String nome;
-    String estrategia;
-    
+
     
     
     //método construtor
@@ -33,27 +32,25 @@ static ArrayList <String> personagens_escolhidos = new ArrayList<>();
 
     boolean possuiCartaValida = false;
 
-    // Primeiro: verificar se existe alguma carta válida.
+
     for(int i = 0; i < cartas_mao.size(); i++)
     {
         String[] verificar = cartas_mao.get(i).split(" ");
 
-        if(cartas_na_mesa[0].equals(verificar[0]) ||
-           cartas_na_mesa[1].equals(verificar[1]))
+        if(cartas_na_mesa[0].equals(verificar[0])||cartas_na_mesa[1].equals(verificar[1]))
         {
             possuiCartaValida = true;
             break;
         }
     }
 
-    // Se não houver carta válida, encerra o método.
+
     if(!possuiCartaValida)
     {
         System.out.println("Você não possui cartas válidas.");
         return null;
     }
 
-    // Segundo: solicitar uma carta ao jogador.
     while(true)
     {
         System.out.println("Suas cartas: " + cartas_mao);
@@ -63,16 +60,14 @@ static ArrayList <String> personagens_escolhidos = new ArrayList<>();
 
         String[] carta_escolhida = escolha.split(" ");
 
-        // Verificar se a carta está na mão.
+        
         if(!cartas_mao.contains(escolha))
         {
             System.out.println("Você não possui essa carta.");
             continue;
         }
 
-        // Verificar se a carta pode ser jogada.
-        if(cartas_na_mesa[0].equals(carta_escolhida[0]) ||
-           cartas_na_mesa[1].equals(carta_escolhida[1]))
+        if(cartas_na_mesa[0].equals(carta_escolhida[0])||cartas_na_mesa[1].equals(carta_escolhida[1]))
         {
             System.out.println("Carta válida!");
             return escolha;
@@ -139,6 +134,7 @@ static ArrayList <String> personagens_escolhidos = new ArrayList<>();
         
     }
     
+    
     @Override
     public String toString(){
         return this.nome;
@@ -146,9 +142,29 @@ static ArrayList <String> personagens_escolhidos = new ArrayList<>();
         
     
     
-    
     ArrayList <String> cartas_mao = new ArrayList<>();
-
     
+    public void adicionarCartas_Mao( ArrayList <String> baralho)
+    {
+        if(this.personagem.equals(personagens.get(0)))
+        {
+            for(int i=1; i<=5; i++)
+            {
+                int indice = new java.util.Random().nextInt(baralho.size());
+                cartas_mao.add(baralho.get(indice));
+                baralho.remove(indice);
+            }
+        }
+        
+        else{
+            for(int i=1; i<=7; i++)
+            {
+                int indice = new java.util.Random().nextInt(baralho.size());
+                cartas_mao.add(baralho.get(indice));
+                baralho.remove(indice);
+            }
+        }
+        
+    }
 }
 
