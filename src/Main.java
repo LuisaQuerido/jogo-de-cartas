@@ -3,55 +3,71 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
         Scanner op = new Scanner (System.in);
+        JogoDeCarta jc = new JogoDeCarta();
 
-        ///criar um método exception no caso do usuário digitar um valor diferente de {0,1,2}
+        System.out.println("Digite o nome dos 3 jogadores:");
+        ArrayList<Jogador> jogadores = jc.iniciarJogo();
 
-        /*
-        j1.setPersonagem(op.nextInt());
-        j2.setPersonagem(op.nextInt());
-        j3.setPersonagem(op.nextInt());
+        ArrayList<Integer> escolhidos = new ArrayList<>();
 
-        System.out.println(j1.getPersonagem());
-        System.out.println(j2.getPersonagem());
-        System.out.println(j3.getPersonagem());
-        */
+        for (int i = 0; i < jogadores.size(); i++) {
+            String nomeAtual = jogadores.get(i).getNome();
+            System.out.println("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius):");
+            int escolha = op.nextInt();
 
-        JogoDeCarta jc = new JogoDeCarta ();
-        //System.out.println(jc.iniciarJogo());
-
-        ArrayList<Jogador> jogador = jc.iniciarJogo()	;
-        //System.out.println(jogador.get(0));
-
-        Personagem1 d = new Personagem1 ("Dante");
-        d.adicionarRegra();
-
-        Personagem2 I = new Personagem2 ("Iris");
-
-        Personagem3 c = new Personagem3 ("Cornélius");
-
-
-        for (int i=0; i<3; i++) {
-            int a = op.nextInt();
-            jogador.get(i).setPersonagem(a);
-
-            if (a==0) {
-                jogador.get(i).quantidade_cartas=5;
-            } else{
-                jogador.get(i).quantidade_cartas=7;
+            while (escolha < 0 || escolha > 2 || escolhidos.contains(escolha)) {
+                System.out.println("Opção inválida ou personagem já escolhido. Digite 0, 1 ou 2:");
+                escolha = op.nextInt();
             }
+
+            escolhidos.add(escolha);
+
+            if (escolha == 0) {
+                Personagem1 dante = new Personagem1(nomeAtual);
+                dante.contarHistoria();
+                jogadores.set(i, dante);
+
+            } else if (escolha == 1) {
+                Personagem2 iris = new Personagem2(nomeAtual);
+                iris.contarHistoria();
+                jogadores.set(i, iris);
+
+            } else {
+                Personagem3 cornelius = new Personagem3(nomeAtual);
+                cornelius.contarHistoria();
+                jogadores.set(i, cornelius);
+            }
+
+            jogadores.get(i).adicionarCartas_Mao(jc.baralho);
         }
 
-        for(int i=0; i<3; i++) {
-            System.out.println(jogador.get(i).getNome() + "-" + jogador.get(i).quantidade_cartas);
+        System.out.println("\n--- RESUMO INICIAL ---");
+        for (Jogador j : jogadores) {
+            System.out.println(j.getNome() + " (" + j.getClass().getSimpleName() + ") - Cartas na mão: " + j.getQuantidadeCartas() + " -> " + j.cartas_mao);
         }
 
-        /*
-        System.out.println("cartas = "+d.quantidade_cartas);
-        System.out.println("cartas = "+i.quantidade_cartas);
-        System.out.println("cartas = "+c.quantidade_cartas);
-        */
+        System.out.println("\n--- INÍCIO DOS TURNOS ---");
+        int turno = 0;
+        while (!jc.jogoAcabou()) {
+            Jogador atual = jogadores.get(turno % jogadores.size());
 
+            if (atual.cartas_mao.size() >= 25 && atual instanceof Personagem3) {
+                ((Personagem3) atual).usarSalvamento(jc.cartas_na_mesa);
+            }
+
+            if (atual.cartas_mao.size() >= 25) {
+                turno++;
+                continue;
+            }
+
+            System.out.println("\n==========================================");
+            System.out.println("Vez de: " + atual.getNome() + " | Total de cartas: " + atual.cartas_mao.size());
+            jc.jogarTurno(atual);
+
+            turno++;
+        }
+
+        System.out.println("\nPartida encerrada!");
     }
 }

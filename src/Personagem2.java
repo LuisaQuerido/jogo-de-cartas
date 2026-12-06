@@ -1,38 +1,31 @@
 
 class Personagem2 extends Jogador {
-    
-    {
-        quantidade_cartas=7;
+
+    /// Metodo construtor
+    public Personagem2 (String nome) {
+        super(nome);
+        setPersonagem(1);
     }
-    
-    private int defesa=2;
-    
-    public boolean usarDefesa ()
-    {
-        if(defesa>0)
-        {
-        defesa-=1;
-        System.out.println("Iris conseguiu evitar o bloqueio. Defesas restantes: " + defesa);
-        return true;
+
+    private int defesa = 2;
+
+    public boolean usarDefesa() {
+        if (defesa > 0) {
+            System.out.println(getNome() + " (Iris), você foi bloqueada! Deseja usar sua defesa? (Restam " + defesa + ") [S/N]");
+            String resp = op.nextLine();
+            if (resp.equalsIgnoreCase("S")) {
+                defesa -= 1;
+                System.out.println("Iris conseguiu evitar o bloqueio. Defesas restantes: " + defesa);
+                return true;
+            }
         }
-        
         return false;
     }
-    
-    
-    public void getDefesa()
-    {
+
+    public void getDefesa() {
         System.out.println("Iris possui " + defesa + " defesas restantes.");
     }
-    
-    ////método construtor
-    public Personagem2 (String nome)
-    {
-        super(nome);
-    }
-    
-   
-    
+
     public void contarHistoria(){
         System.out.println("Nome: Iris");
         System.out.println("Descrição: Consegue se defender de ataques.");
