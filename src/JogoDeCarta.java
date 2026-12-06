@@ -172,13 +172,9 @@ class JogoDeCarta implements Jogo{
     {
         String cartaAtual = cartas_na_mesa.get(cartas_na_mesa.size()-1);
         System.out.println("A carta atual é " + cartaAtual);
-        /////método para sortear um jogador
+        jogador.aplicarEstrategia(cartaAtual, baralho, cartas_na_mesa);
         
     }
 
     
-    
-    
 }
-
-
