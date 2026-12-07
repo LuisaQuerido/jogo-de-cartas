@@ -6,6 +6,4 @@ public interface Jogo {
     public void jogarTurno(Jogador jogador);
 
     public boolean jogoAcabou();
-
-    //public static int criarNumeroAleatorio();
 }

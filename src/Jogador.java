@@ -4,7 +4,8 @@ class Jogador{
     Scanner op = new Scanner (System.in);
     
     ArrayList <String> personagens = new ArrayList<>();
-	{
+
+    {
         personagens.add("Dante");
         personagens.add("Iris");
         personagens.add("Cornélius");
@@ -20,48 +21,53 @@ class Jogador{
     private int bloqueiosDesfeitosIris = 0;
     private boolean usouCartaSurpresa = false;
 
-    // Metodo construtor
+    /// Metodo construtor
     public Jogador (String nome) {
         this.nome = nome;
     }
 
     public String pensarEstrategia(String cartaAtual) {
+        System.out.println("Suas cartas: " + cartas_mao);
 
-        if (!usouCartaSurpresa && !cartas_mao.isEmpty()) {
-            System.out.println("Suas cartas: " + cartas_mao);
-            System.out.println("Deseja usar sua Carta Surpresa para trocar 1 carta com o baralho? (S/N)");
-            String resp = op.nextLine();
-            if (resp.equalsIgnoreCase("S")) {
-                usouCartaSurpresa = true;
-                return "CARTA_SURPRESA";
+        String resp;
+        while (true) {
+            System.out.print("Deseja comprar 1 carta do baralho em vez de jogar? (S/N) ");
+            resp = op.nextLine().trim();
+
+            if (resp.equalsIgnoreCase("S") || resp.equalsIgnoreCase("N")) {
+                break;
             }
+            System.out.println("Opção inválida! Por favor, digite apenas S ou N.");
+        }
+
+        if (resp.equalsIgnoreCase("S")) {
+            return "COMPRAR";
         }
 
         String[] cartas_na_mesa = cartaAtual.split(" ");
         boolean possuiCartaValida = false;
 
         for (int i = 0; i < cartas_mao.size(); i++) {
-            String carta = cartas_mao.get(i);
             String[] verificar = cartas_mao.get(i).split(" ");
 
-            if (verificar.length == 1 || cartas_na_mesa.length == 1 || cartas_na_mesa[0].equals(verificar[0]) ||
-                (verificar.length > 1 && cartas_na_mesa.length > 1 && cartas_na_mesa[1].equals(verificar[1]))) {
+            boolean ehCoringa = verificar[0].equals("Coringa") || cartas_na_mesa[0].equals("Coringa");
+            boolean mesmaCorOuValor = cartas_na_mesa[0].equals(verificar[0]) ||
+                    (verificar.length > 1 && cartas_na_mesa.length > 1 && cartas_na_mesa[1].equals(verificar[1]));
 
+            if (ehCoringa || mesmaCorOuValor) {
                 possuiCartaValida = true;
                 break;
             }
         }
 
-        if(!possuiCartaValida) {
-            System.out.println("Você não possui cartas válidas.");
-            return null;
+        if (!possuiCartaValida) {
+            System.out.println("Você escolheu não comprar, mas não possui cartas válidas. Passando a vez...");
+            return "PASSAR";
         }
 
         while (true) {
-            System.out.println("Suas cartas: " + cartas_mao);
-            System.out.println("Qual carta você deseja jogar?");
-
-            String escolha = op.nextLine();
+            System.out.print("Qual carta você deseja jogar? ");
+            String escolha = op.nextLine().trim();
 
             if (!cartas_mao.contains(escolha)) {
                 System.out.println("Você não possui essa carta.");
@@ -70,12 +76,11 @@ class Jogador{
 
             String[] carta_escolhida = escolha.split(" ");
 
+            boolean ehCoringa = carta_escolhida[0].equals("Coringa") || cartas_na_mesa[0].equals("Coringa");
             boolean mesmaCorOuNumero = (carta_escolhida.length > 1 && cartas_na_mesa.length > 1) &&
                     (cartas_na_mesa[0].equals(carta_escolhida[0]) || cartas_na_mesa[1].equals(carta_escolhida[1]));
 
-            boolean ehEspecial = (carta_escolhida.length == 1 || cartas_na_mesa.length == 1);
-
-            if (mesmaCorOuNumero || ehEspecial) {
+            if (ehCoringa || mesmaCorOuNumero) {
                 System.out.println("Carta válida!");
                 return escolha;
             } else {
@@ -84,40 +89,26 @@ class Jogador{
         }
     }
 
-    public void aplicarEstrategia(String cartaAtual, ArrayList <String> baralho, ArrayList <String> cartas_na_mesa) {
+    public void aplicarEstrategia(String cartaAtual, ArrayList<String> baralho, ArrayList<String> cartas_na_mesa) {
         String escolha = pensarEstrategia(cartaAtual);
 
-        if ("CARTA_SURPRESA".equals(escolha)) {
-            System.out.println("Digite exatamente qual carta da sua mão deseja devolver ao baralho:");
-            String cartaDevolver = op.nextLine();
-
-            while (!cartas_mao.contains(cartaDevolver)) {
-                System.out.println("Carta não encontrada na mão. Digite novamente:");
-                cartaDevolver = op.nextLine();
-            }
-
-            cartas_mao.remove(cartaDevolver);
-            baralho.add(cartaDevolver);
-
-            int indice = new java.util.Random().nextInt(baralho.size());
-            cartas_mao.add(baralho.get(indice));
-            baralho.remove(indice);
-            System.out.println("Carta trocada! Nova mão: " + cartas_mao);
+        if ("PASSAR".equals(escolha)) {
             return;
         }
 
-        if (escolha != null) {
-            cartas_mao.remove(escolha);
-            cartas_na_mesa.add(escolha);
-
-        } else {
+        if ("COMPRAR".equals(escolha)) {
             if (!baralho.isEmpty()) {
                 int indice = new java.util.Random().nextInt(baralho.size());
-                cartas_mao.add(baralho.get(indice));
-                baralho.remove(indice);
+                String comprada = baralho.remove(indice);
+                cartas_mao.add(comprada);
+                this.quantidade_cartas = cartas_mao.size();
+                System.out.println("Você comprou: " + comprada);
             }
-
             verificarVantagemCornelius(cartas_na_mesa);
+        } else {
+            cartas_mao.remove(escolha);
+            cartas_na_mesa.add(escolha);
+            this.quantidade_cartas = cartas_mao.size();
         }
     }
 
@@ -125,7 +116,8 @@ class Jogador{
         while (idPersonagem < 0 || idPersonagem >= personagens.size() ||
                 personagens_escolhidos.contains(personagens.get(idPersonagem))) {
 
-            System.out.println("Opção inválida ou personagem já escolhido. Digite 0 (Dante), 1 (Iris) ou 2 (Cornélius):");
+            System.out.println("Opção inválida ou personagem já escolhido.");
+            System.out.print("Digite 0 (Dante), 1 (Iris) ou 2 (Cornélius): ");
             idPersonagem = op.nextInt();
             op.nextLine();
         }

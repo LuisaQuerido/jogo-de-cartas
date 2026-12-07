@@ -1,4 +1,3 @@
-
 class Personagem2 extends Jogador {
 
     /// Metodo construtor

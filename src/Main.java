@@ -13,11 +13,11 @@ public class Main {
 
         for (int i = 0; i < jogadores.size(); i++) {
             String nomeAtual = jogadores.get(i).getNome();
-            System.out.println("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius):");
+            System.out.print("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius): ");
             int escolha = op.nextInt();
 
             while (escolha < 0 || escolha > 2 || escolhidos.contains(escolha)) {
-                System.out.println("Opção inválida ou personagem já escolhido. Digite 0, 1 ou 2:");
+                System.out.print("Opção inválida ou personagem já escolhido. Digite 0, 1 ou 2:");
                 escolha = op.nextInt();
             }
 
@@ -42,12 +42,12 @@ public class Main {
             jogadores.get(i).adicionarCartas_Mao(jc.baralho);
         }
 
-        System.out.println("\n--- RESUMO INICIAL ---");
+        System.out.println("\n====== RESUMO INICIAL ======");
         for (Jogador j : jogadores) {
-            System.out.println(j.getNome() + " (" + j.getClass().getSimpleName() + ") - Cartas na mão: " + j.getQuantidadeCartas() + " -> " + j.cartas_mao);
+            System.out.println(j.getNome() + " (" + j.getPersonagem() + ") - Cartas na mão: " + j.getQuantidadeCartas() + " -> " + j.cartas_mao);
         }
 
-        System.out.println("\n--- INÍCIO DOS TURNOS ---");
+        System.out.println("\n====== INÍCIO DOS TURNOS ======");
         int turno = 0;
         while (!jc.jogoAcabou()) {
             Jogador atual = jogadores.get(turno % jogadores.size());
@@ -61,11 +61,13 @@ public class Main {
                 continue;
             }
 
-            System.out.println("\n==========================================");
+            System.out.println("\n-----------------------------------------------------------------------------------");
             System.out.println("Vez de: " + atual.getNome() + " | Total de cartas: " + atual.cartas_mao.size());
             jc.jogarTurno(atual);
 
-            turno++;
+            if (!jc.isJogarNovamente()) {
+                turno++;
+            }
         }
 
         System.out.println("\nPartida encerrada!");
