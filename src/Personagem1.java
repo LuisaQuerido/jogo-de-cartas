@@ -7,10 +7,6 @@ public class Personagem1 extends Jogador {
         setPersonagem(0);
     }
 
-    public void adicionarRegra() {
-        quantidade_cartas = 5;
-    }
-
     @Override
     public void adicionarCartas_Mao(ArrayList<String> baralho) {
         for (int i = 1; i <= 5; i++) {

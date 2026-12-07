@@ -17,10 +17,6 @@ class Jogador{
     protected int quantidade_cartas;
     private String nome;
 
-    private boolean usouHabilidadeCornelius = false;
-    private int bloqueiosDesfeitosIris = 0;
-    private boolean usouCartaSurpresa = false;
-
     /// Metodo construtor
     public Jogador (String nome) {
         this.nome = nome;
@@ -97,6 +93,8 @@ class Jogador{
         }
 
         if ("COMPRAR".equals(escolha)) {
+            JogoDeCarta.reembaralharSeNecessario(baralho, cartas_na_mesa);
+
             if (!baralho.isEmpty()) {
                 int indice = new java.util.Random().nextInt(baralho.size());
                 String comprada = baralho.remove(indice);
@@ -104,7 +102,11 @@ class Jogador{
                 this.quantidade_cartas = cartas_mao.size();
                 System.out.println("Você comprou: " + comprada);
             }
-            verificarVantagemCornelius(cartas_na_mesa);
+
+            if (cartas_mao.size() >= 25 && this instanceof Personagem3) {
+                ((Personagem3) this).usarSalvamento(cartas_na_mesa);
+                JogoDeCarta.atualizarBaralhoComDescarte(baralho, cartas_na_mesa);
+            }
         } else {
             cartas_mao.remove(escolha);
             cartas_na_mesa.add(escolha);
@@ -134,12 +136,6 @@ class Jogador{
     {
         return nome;
     }
-    
-    static public void NomesJogadores (Jogador a, Jogador b, Jogador c) {
-        System.out.println("Nome = " + a);
-        System.out.println("Nome = " + b.nome);
-        System.out.println("Nome = " + c.nome);
-    }
 
     @Override
     public String toString(){
@@ -155,32 +151,6 @@ class Jogador{
             baralho.remove(indice);
         }
         this.quantidade_cartas = cartas_mao.size();
-    }
-
-    // Vantagem do Cornélius: descarta 3 cartas ao atingir 25 ou mais (1x por partida)
-    public void verificarVantagemCornelius(ArrayList<String> cartas_na_mesa) {
-        if ("Cornélius".equals(this.personagem) && !usouHabilidadeCornelius && cartas_mao.size() >= 25) {
-            usouHabilidadeCornelius = true;
-            System.out.println(nome + " (Cornélius) atingiu " + cartas_mao.size() + " cartas e ativou sua habilidade! Descartando 3 cartas...");
-
-            for (int i = 0; i < 3 && !cartas_mao.isEmpty(); i++) {
-                String descartada = cartas_mao.remove(cartas_mao.size() - 1);
-                cartas_na_mesa.add(descartada);
-            }
-        }
-    }
-
-    // Vantagem da Íris: pode desfazer até 2 bloqueios na partida
-    public boolean tentarDesfazerBloqueio() {
-        if ("Iris".equals(this.personagem) && bloqueiosDesfeitosIris < 2) {
-            System.out.println(nome + " (Íris), deseja usar sua habilidade para desfazer o bloqueio? (Restam " + (2 - bloqueiosDesfeitosIris) + ") [S/N]");
-            String resp = op.nextLine();
-            if (resp.equalsIgnoreCase("S")) {
-                bloqueiosDesfeitosIris++;
-                return true;
-            }
-        }
-        return false;
     }
 
     public int getQuantidadeCartas() {

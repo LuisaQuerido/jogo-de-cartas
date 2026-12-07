@@ -63,6 +63,13 @@ public class Main {
 
             System.out.println("\n-----------------------------------------------------------------------------------");
             System.out.println("Vez de: " + atual.getNome() + " | Total de cartas: " + atual.cartas_mao.size());
+
+            if (atual instanceof Personagem2) {
+                ((Personagem2) atual).getDefesa();
+            } else if (atual instanceof Personagem3) {
+                ((Personagem3) atual).getSalvamento();
+            }
+
             jc.jogarTurno(atual);
 
             if (!jc.isJogarNovamente()) {
