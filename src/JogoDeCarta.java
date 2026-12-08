@@ -13,13 +13,11 @@ class JogoDeCarta implements Jogo{
 
         // Os jogadores irão escrever seus nomes
         Scanner op = new Scanner (System.in);
-        Jogador j1 = new Jogador(op.nextLine());
-        Jogador j2 = new Jogador (op.nextLine());
-        Jogador j3 = new Jogador (op.nextLine());
+        String[] nomes = new String[3];
 
-        jogadores.add(j1);
-        jogadores.add(j2);
-        jogadores.add(j3);
+        for (int i = 0; i < 3; i++) {
+            nomes[i] = op.nextLine();
+        }
 
         System.out.println("\nSejam bem-vindos ao KillerCards. A seguir serão apresentadas as regras do jogo.");
         System.out.println("Regras principais:");
@@ -32,6 +30,44 @@ class JogoDeCarta implements Jogo{
         System.out.println("7 - Cartas +6 e +10: exige que o próximo jogador compre 6 ou 10 cartas de umá so vez.");
         System.out.println("8 - Carta 9: O jogador que jogar essa carta obriga um de seus adversários a comprar 3 cartas, onde essa escolha é feita aleatoriamente.");
         System.out.println("9 - No início de cada partida, os jogadores deverão escolher quais personagens irão assumir. Eles não podem escolher o mesmo personagem.");
+
+        ArrayList<Integer> escolhidos = new ArrayList<>();
+
+        for (int i = 0; i < nomes.length; i++) {
+            String nomeAtual = nomes[i];
+            int escolha;
+
+            while (true) {
+                System.out.print("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius): ");
+                if (op.hasNextInt()) {
+                    escolha = op.nextInt();
+                    op.nextLine();
+                    if (escolha >= 0 && escolha <= 2 && !escolhidos.contains(escolha)) {
+                        break;
+                    } else {
+                        System.out.println("Opção inválida ou personagem já escolhido.");
+                    }
+                } else {
+                    System.out.println("Entrada inválida! Digite apenas o número 0, 1 ou 2.");
+                    op.nextLine();
+                }
+            }
+
+            escolhidos.add(escolha);
+            Jogador novoJogador;
+
+            if (escolha == 0) {
+                novoJogador = new Personagem1(nomeAtual);
+            } else if (escolha == 1) {
+                novoJogador = new Personagem2(nomeAtual);
+            } else {
+                novoJogador = new Personagem3(nomeAtual);
+            }
+
+            novoJogador.contarHistoria();
+            novoJogador.adicionarCartas_Mao(baralho);
+            jogadores.add(novoJogador);
+        }
 
         return jogadores;
     }
@@ -159,7 +195,7 @@ class JogoDeCarta implements Jogo{
     private void comprarCartas(Jogador alvo, int quantidade) {
         for (int i = 0; i < quantidade; i++) {
             if (!baralho.isEmpty()) {
-                int idx = new Random().nextInt(baralho.size());
+                int idx = Jogo.criarNumeroAleatorio(baralho.size());
                 alvo.cartas_mao.add(baralho.remove(idx));
             }
         }
@@ -322,7 +358,7 @@ class JogoDeCarta implements Jogo{
                     while (true) {
                         reembaralharSeNecessario(baralho, cartas_na_mesa);
                         if (baralho.isEmpty()) break;
-                        String puxada = baralho.remove(new Random().nextInt(baralho.size()));
+                        String puxada = baralho.remove(Jogo.criarNumeroAleatorio(baralho.size()));
                         proximo.cartas_mao.add(puxada);
                         compradas++;
 
@@ -395,7 +431,7 @@ class JogoDeCarta implements Jogo{
                 }
 
                 if (!candidatos9.isEmpty()) {
-                    Jogador sorteado = candidatos9.get(new Random().nextInt(candidatos9.size()));
+                    Jogador sorteado = candidatos9.get(Jogo.criarNumeroAleatorio(candidatos9.size()));
                     String msg = "Jogador Sorteado: " + sorteado.getNome() + " (" + sorteado.getPersonagem() + "). Compre 3 cartas.";
                     System.out.println(msg);
                     comprarCartas(sorteado, 3);
@@ -475,5 +511,29 @@ class JogoDeCarta implements Jogo{
         }
 
         return false;
+    }
+
+    public void pontuacao() {
+        System.out.println("\n====== PLACAR GERAL ======");
+        Jogador vencedor = jogadores.get(0);
+        boolean empate = false;
+
+        for (Jogador j : jogadores) {
+            System.out.println(j.getNome() + " (" + j.getPersonagem() + "): " + j.getVitorias() + " vitória(s)");
+            if (j != vencedor) {
+                if (j.getVitorias() > vencedor.getVitorias()) {
+                    vencedor = j;
+                    empate = false;
+                } else if (j.getVitorias() == vencedor.getVitorias()) {
+                    empate = true;
+                }
+            }
+        }
+
+        if (empate) {
+            System.out.println("Resultado: O jogo está empatado!");
+        } else {
+            System.out.println("Vencedor: " + vencedor.getNome() + " (" + vencedor.getPersonagem() + ")!");
+        }
     }
 }

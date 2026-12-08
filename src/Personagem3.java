@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-class Personagem3 extends Jogador {
+public final class Personagem3 extends Jogador {
 
     public Personagem3 (String nome) {
         super(nome);
@@ -24,6 +24,10 @@ class Personagem3 extends Jogador {
 
     public void getSalvamento(){
         System.out.println("Salvamentos restantes: " + salvamento);
+    }
+
+    public void modificaRegra() {
+        usarSalvamento(cartas_mao);
     }
 
     public void resetarHabilidade() {

@@ -1,4 +1,4 @@
-class Personagem2 extends Jogador {
+public final class Personagem2 extends Jogador {
 
     /// Metodo construtor
     public Personagem2 (String nome) {
@@ -22,7 +22,11 @@ class Personagem2 extends Jogador {
     }
 
     public void getDefesa() {
-        System.out.println("Iris possui " + defesa + " defesas restantes.");
+        System.out.println("Possui " + defesa + " defesas restantes.");
+    }
+
+    public void modificaRegra() {
+        usarDefesa();
     }
 
     public void resetarHabilidade() {

@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Personagem1 extends Jogador {
+public final class Personagem1 extends Jogador {
 
     public Personagem1 (String nome) {
         super(nome);
@@ -15,6 +15,10 @@ public class Personagem1 extends Jogador {
             baralho.remove(indice);
         }
         this.quantidade_cartas = cartas_mao.size();
+    }
+
+    public void modificaRegra() {
+        System.out.println("Regra modificada: Dante começa com 5 cartas.");
     }
 
     public void contarHistoria(){

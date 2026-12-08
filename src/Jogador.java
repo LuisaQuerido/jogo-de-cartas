@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Jogador{
+public abstract class Jogador{
     Scanner op = new Scanner (System.in);
     
     ArrayList <String> personagens = new ArrayList<>();
@@ -129,10 +129,6 @@ class Jogador{
         personagens_escolhidos.add(personagem);
     }
 
-    public void setVitorias(int vitoria) {
-        this.vitorias = vitoria;
-    }
-    
     public String getPersonagem(){
         return personagem;
     }
@@ -167,4 +163,7 @@ class Jogador{
     }
 
     public void resetarHabilidade() {}
+
+    public abstract void contarHistoria();
+    public abstract void modificaRegra();
 }
