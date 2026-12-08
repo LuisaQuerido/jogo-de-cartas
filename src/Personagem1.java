@@ -17,8 +17,10 @@ public final class Personagem1 extends Jogador {
         this.quantidade_cartas = cartas_mao.size();
     }
 
-    public void modificaRegra() {
-        System.out.println("Regra modificada: Dante começa com 5 cartas.");
+    @Override
+    public boolean modificaRegra(ArrayList<String> cartas_na_mesa) {
+        System.out.print("Regra modificada: Dante começa com 5 cartas.\n");
+        return true;
     }
 
     public void contarHistoria(){

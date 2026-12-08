@@ -46,7 +46,7 @@ public class Main {
                 Jogador atual = jogadores.get(turno % jogadores.size());
 
                 if (atual.cartas_mao.size() >= 25 && atual instanceof Personagem3) {
-                    ((Personagem3) atual).usarSalvamento(jc.cartas_na_mesa);
+                    atual.modificaRegra(jc.cartas_na_mesa);
                 }
 
                 if (atual.cartas_mao.size() >= 25) {

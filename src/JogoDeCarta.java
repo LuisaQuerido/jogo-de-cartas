@@ -58,6 +58,7 @@ class JogoDeCarta implements Jogo{
 
             if (escolha == 0) {
                 novoJogador = new Personagem1(nomeAtual);
+                novoJogador.modificaRegra(cartas_na_mesa);
             } else if (escolha == 1) {
                 novoJogador = new Personagem2(nomeAtual);
             } else {
@@ -202,7 +203,7 @@ class JogoDeCarta implements Jogo{
         alvo.quantidade_cartas = alvo.cartas_mao.size();
 
         if (alvo.cartas_mao.size() >= 25 && alvo instanceof Personagem3) {
-            ((Personagem3) alvo).usarSalvamento(cartas_na_mesa);
+            alvo.modificaRegra(cartas_na_mesa);
             atualizarBaralhoComDescarte(baralho, cartas_na_mesa);
         }
     }
@@ -371,7 +372,7 @@ class JogoDeCarta implements Jogo{
                     System.out.println(proximo.getNome() + " comprou " + compradas + " carta(s)!");
 
                     if (proximo.cartas_mao.size() >= 25 && proximo instanceof Personagem3) {
-                        ((Personagem3) proximo).usarSalvamento(cartas_na_mesa);
+                        proximo.modificaRegra(cartas_na_mesa);
                     }
                 }
                 break;
@@ -382,7 +383,7 @@ class JogoDeCarta implements Jogo{
 
                 for (Jogador j : jogadores) {
                     if (j != atual && j.cartas_mao.size() < 25 && j instanceof Personagem2) {
-                        if (((Personagem2) j).usarDefesa()) {
+                        if (j.modificaRegra(cartas_na_mesa)) {
                             alguemDefendeu = true;
                             break;
                         }

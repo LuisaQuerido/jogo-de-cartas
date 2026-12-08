@@ -15,7 +15,7 @@ public abstract class Jogador{
    
     private String personagem;
     protected int quantidade_cartas;
-    private String nome;
+    private final String nome;
     protected int vitorias;
 
     /// Metodo construtor
@@ -105,7 +105,7 @@ public abstract class Jogador{
             }
 
             if (cartas_mao.size() >= 25 && this instanceof Personagem3) {
-                ((Personagem3) this).usarSalvamento(cartas_na_mesa);
+                this.modificaRegra(cartas_na_mesa);
                 JogoDeCarta.atualizarBaralhoComDescarte(baralho, cartas_na_mesa);
             }
         } else {
@@ -165,5 +165,5 @@ public abstract class Jogador{
     public void resetarHabilidade() {}
 
     public abstract void contarHistoria();
-    public abstract void modificaRegra();
+    public abstract boolean modificaRegra(ArrayList<String> cartas_na_mesa);
 }

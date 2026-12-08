@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public final class Personagem2 extends Jogador {
 
     /// Metodo construtor
@@ -25,8 +27,9 @@ public final class Personagem2 extends Jogador {
         System.out.println("Possui " + defesa + " defesas restantes.");
     }
 
-    public void modificaRegra() {
-        usarDefesa();
+    @Override
+    public boolean modificaRegra(ArrayList<String> cartas_na_mesa) {
+        return usarDefesa();
     }
 
     public void resetarHabilidade() {

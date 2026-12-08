@@ -26,8 +26,9 @@ public final class Personagem3 extends Jogador {
         System.out.println("Salvamentos restantes: " + salvamento);
     }
 
-    public void modificaRegra() {
-        usarSalvamento(cartas_mao);
+    @Override
+    public boolean modificaRegra(ArrayList<String> cartas_na_mesa) {
+        return usarSalvamento(cartas_na_mesa);
     }
 
     public void resetarHabilidade() {
