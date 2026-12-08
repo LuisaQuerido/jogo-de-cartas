@@ -25,6 +25,10 @@ class Personagem2 extends Jogador {
         System.out.println("Iris possui " + defesa + " defesas restantes.");
     }
 
+    public void resetarHabilidade() {
+        this.defesa = 2;
+    }
+
     public void contarHistoria(){
         System.out.println("Nome: Iris");
         System.out.println("Descrição: Consegue se defender de ataques.");

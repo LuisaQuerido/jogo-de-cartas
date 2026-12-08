@@ -4,6 +4,7 @@ class JogoDeCarta implements Jogo{
     public ArrayList <String> baralho = new ArrayList<>();
     public ArrayList <String> cartas_na_mesa = new ArrayList<>();
     private ArrayList<Jogador> jogadores = new ArrayList<>();
+
     private boolean jogarNovamente = false;
     private Scanner scannerJogo = new Scanner(System.in);
 
@@ -136,7 +137,17 @@ class JogoDeCarta implements Jogo{
         if (cartas_na_mesa.size() > 1) {
             String novaCartaTopo = cartas_na_mesa.remove(cartas_na_mesa.size() - 1);
 
-            baralho.addAll(cartas_na_mesa);
+            for (String cartaAntiga : cartas_na_mesa) {
+                // Restaura o nome original de Coringa caso tenha tido cor definida na mesa
+                if (cartaAntiga.endsWith(" +10")) {
+                    baralho.add("Coringa +10");
+                } else if (cartaAntiga.endsWith(" WildColorRoulette")) {
+                    baralho.add("Coringa WildColorRoulette");
+                } else {
+                    baralho.add(cartaAntiga);
+                }
+            }
+
             cartas_na_mesa.clear();
             cartas_na_mesa.add(novaCartaTopo);
 
@@ -388,6 +399,46 @@ class JogoDeCarta implements Jogo{
         }
     }
 
+    public void reiniciarPartida() {
+        for (Jogador j : jogadores) {
+            baralho.addAll(j.cartas_mao);
+            j.cartas_mao.clear();
+            j.quantidade_cartas = 0;
+        }
+
+        for (String cartaMesa : cartas_na_mesa) {
+            if (cartaMesa.endsWith(" +10")) {
+                baralho.add("Coringa +10");
+            } else if (cartaMesa.endsWith(" WildColorRoulette")) {
+                baralho.add("Coringa WildColorRoulette");
+            } else {
+                baralho.add(cartaMesa);
+            }
+        }
+
+        cartas_na_mesa.clear();
+        Collections.shuffle(baralho);
+
+        int indice;
+        String cartaSorteada;
+        String[] partes;
+
+        do {
+            indice = new java.util.Random().nextInt(baralho.size());
+            cartaSorteada = baralho.get(indice);
+            partes = cartaSorteada.split(" ");
+        } while (partes[0].equals("Coringa") || partes[1].length() != 1 || partes[1].equals("0") ||
+                partes[1].equals("7") || partes[1].equals("9"));
+
+        cartas_na_mesa.add(cartaSorteada);
+        baralho.remove(indice);
+
+        for (Jogador j : jogadores) {
+            j.adicionarCartas_Mao(baralho);
+            j.resetarHabilidade();
+        }
+    }
+
     @Override
     public boolean jogoAcabou() {
         if (jogadores == null || jogadores.isEmpty()) {
@@ -395,22 +446,26 @@ class JogoDeCarta implements Jogo{
         }
 
         int jogadoresAtivos = 0;
+        Jogador ultimoAtivo = null;
 
         for (Jogador j : jogadores) {
             int qtdCartas = j.cartas_mao.size();
 
             if (qtdCartas == 0) {
-                System.out.println("Vitória! " + j.getNome() + " se livrou de todas as cartas!");
+                System.out.println("Vitória! " + j.getNome() + " (" + j.getPersonagem() + ") se livrou de todas as cartas!");
+                j.vitorias += 1;
                 return true;
             }
 
             if (qtdCartas < 25) {
                 jogadoresAtivos++;
+                ultimoAtivo = j;
             }
         }
 
-        if (jogadoresAtivos <= 1) {
-            System.out.println("Fim de jogo! Todos os adversários foram eliminados.");
+        if (jogadoresAtivos <= 1 && ultimoAtivo != null) {
+            System.out.println("Fim de jogo!" + ultimoAtivo.getNome() + " (" + ultimoAtivo.getPersonagem() + ") venceu todos os adversários foram eliminados.");
+            ultimoAtivo.vitorias += 1;
             return true;
         }
 

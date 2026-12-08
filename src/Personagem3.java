@@ -26,6 +26,10 @@ class Personagem3 extends Jogador {
         System.out.println("Salvamentos restantes: " + salvamento);
     }
 
+    public void resetarHabilidade() {
+        this.salvamento = 1;
+    }
+
     public void contarHistoria(){
         System.out.println("Nome: Cornélius");
         System.out.println("Descrição: Possui capacidade de se salvar em situações difíceis.");

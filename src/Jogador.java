@@ -16,6 +16,7 @@ class Jogador{
     private String personagem;
     protected int quantidade_cartas;
     private String nome;
+    protected int vitorias;
 
     /// Metodo construtor
     public Jogador (String nome) {
@@ -127,6 +128,10 @@ class Jogador{
         this.personagem = personagens.get(idPersonagem);
         personagens_escolhidos.add(personagem);
     }
+
+    public void setVitorias(int vitoria) {
+        this.vitorias = vitoria;
+    }
     
     public String getPersonagem(){
         return personagem;
@@ -135,6 +140,10 @@ class Jogador{
     public String getNome()
     {
         return nome;
+    }
+
+    public int getVitorias() {
+        return vitorias;
     }
 
     @Override
@@ -156,4 +165,6 @@ class Jogador{
     public int getQuantidadeCartas() {
         return cartas_mao.size();
     }
+
+    public void resetarHabilidade() {}
 }
