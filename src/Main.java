@@ -6,19 +6,32 @@ public class Main {
         Scanner op = new Scanner (System.in);
         JogoDeCarta jc = new JogoDeCarta();
 
+        System.out.println("\n================================ Bem-vindo ao KillerCards ================================");
         System.out.println("Digite o nome dos 3 jogadores:");
-        ArrayList<Jogador> jogadores = jc.iniciarJogo();
 
+        ArrayList<Jogador> jogadores = jc.iniciarJogo();
         ArrayList<Integer> escolhidos = new ArrayList<>();
 
         for (int i = 0; i < jogadores.size(); i++) {
             String nomeAtual = jogadores.get(i).getNome();
-            System.out.print("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius): ");
-            int escolha = op.nextInt();
+            int escolha = -1;
 
-            while (escolha < 0 || escolha > 2 || escolhidos.contains(escolha)) {
-                System.out.print("Opção inválida ou personagem já escolhido. Digite 0, 1 ou 2:");
-                escolha = op.nextInt();
+            while (true) {
+                System.out.print("\n" + nomeAtual + ", escolha seu personagem (0 = Dante, 1 = Iris, 2 = Cornélius): ");
+
+                if (op.hasNextInt()) {
+                    escolha = op.nextInt();
+                    op.nextLine();
+
+                    if (escolha >= 0 && escolha <= 2 && !escolhidos.contains(escolha)) {
+                        break;
+                    } else {
+                        System.out.println("Opção inválida ou personagem já escolhido.");
+                    }
+                } else {
+                    System.out.println("Entrada inválida! Digite apenas o número 0, 1 ou 2.");
+                    op.nextLine();
+                }
             }
 
             escolhidos.add(escolha);
@@ -42,8 +55,22 @@ public class Main {
             jogadores.get(i).adicionarCartas_Mao(jc.baralho);
         }
 
-        System.out.print("\nQuantas partidas vocês querem jogar? ");
-        int partidas = op.nextInt();
+        int partidas;
+        while (true) {
+            System.out.print("\nQuantas partidas vocês querem jogar? ");
+            if (op.hasNextInt()) {
+                partidas = op.nextInt();
+                op.nextLine();
+                if (partidas > 0) {
+                    break;
+                } else {
+                    System.out.println("Digite um número maior que 0.");
+                }
+            } else {
+                System.out.println("Entrada inválida! Digite apenas um número inteiro.");
+                op.nextLine();
+            }
+        }
 
         for (int i = 0; i < partidas; i++) {
 
@@ -51,7 +78,7 @@ public class Main {
                 jc.reiniciarPartida();
             }
 
-            System.out.printf("\n============ %dª Partida ============\n", i + 1);
+            System.out.printf("\n==================================== %d° Partida ====================================\n", i + 1);
             System.out.println("\n====== RESUMO INICIAL ======");
             for (Jogador j : jogadores) {
                 System.out.println(j.getNome() + " (" + j.getPersonagem() + ") - Cartas na mão: " + j.getQuantidadeCartas() + " -> " + j.cartas_mao);

@@ -21,16 +21,16 @@ class JogoDeCarta implements Jogo{
         jogadores.add(j2);
         jogadores.add(j3);
 
-        System.out.println("Sejam bem-vindos ao KillerCards. A seguir serão apresentadas as regras do jogo.");
+        System.out.println("\nSejam bem-vindos ao KillerCards. A seguir serão apresentadas as regras do jogo.");
         System.out.println("Regras principais:");
         System.out.println("1 - O número máximo de cartas que um jogador pode ter na mão é 24. Caso esse limite seja ultrapassado, o jogador será eliminado.");
-        System.out.println("2 - Carta 7: exige que um jogador troque sua mão com a de outro jogador e que todos fiquem em silêncio. Quem falar deverá comprar 3 cartas.");
-        System.out.println("3 - Carta 0: todos os jogadores deverão trocar suas cartas.");
-        System.out.println("4 - Discard All: permite que o jogador descarte todas as cartas da mesma cor de uma só vez.");
+        System.out.println("2 - Carta 7: exige que um jogador troque sua mão com a de outro jogador de sua escolha.");
+        System.out.println("3 - Carta 0: todos os jogadores deverão trocar suas cartas na ordem em que foram cadastrados.");
+        System.out.println("4 - Discard All: permite que o jogador descarte todas as cartas da mesma cor de uma só vez, onde a última carta descartada será a carta da mesa.");
         System.out.println("5 - Wild Color Roullete: o jogador que utilizar essa carta deverá escolher uma cor e próximo jogador deverá comprar cartas da pilha de compras até obter uma carta da cor escolhida.");
-        System.out.println("6 - Skip Everyone: carta que permite que o jogador bloqueie todo mundo e jogue novamente.");
-        System.out.println("7 - Cartas +6 e +10: exige que os jogadores comprem 6 ou 10 cartas de umá so vez.");
-        System.out.println("8 - Carta 9 - Os jogadores deverão colocar suas mãos em cima do baralho o mais rápido possivel. Quem for o último deverá comprar mais 3 cartas.");
+        System.out.println("6 - Skip Everyone: carta que permite que o jogador bloqueie todos os outros jogadores e jogue novamente.");
+        System.out.println("7 - Cartas +6 e +10: exige que o próximo jogador compre 6 ou 10 cartas de umá so vez.");
+        System.out.println("8 - Carta 9: O jogador que jogar essa carta obriga um de seus adversários a comprar 3 cartas, onde essa escolha é feita aleatoriamente.");
         System.out.println("9 - No início de cada partida, os jogadores deverão escolher quais personagens irão assumir. Eles não podem escolher o mesmo personagem.");
 
         return jogadores;
@@ -230,13 +230,18 @@ class JogoDeCarta implements Jogo{
                 }
 
                 if (!alvos7.isEmpty()) {
-                    int esc = scannerJogo.nextInt();
-                    scannerJogo.nextLine();
-
-                    while (esc < 0 || esc >= alvos7.size()) {
-                        System.out.println("Opção inválida. Digite novamente:");
-                        esc = scannerJogo.nextInt();
-                        scannerJogo.nextLine();
+                    int esc;
+                    while (true) {
+                        if (scannerJogo.hasNextInt()) {
+                            esc = scannerJogo.nextInt();
+                            scannerJogo.nextLine();
+                            if (esc >= 0 && esc < alvos7.size()) {
+                                break;
+                            }
+                        } else {
+                            scannerJogo.nextLine();
+                        }
+                        System.out.println("Opção inválida. Digite apenas o número correspondente:");
                     }
 
                     Jogador escolhido = alvos7.get(esc);
@@ -251,7 +256,7 @@ class JogoDeCarta implements Jogo{
                     atual.quantidade_cartas = atual.cartas_mao.size();
                     escolhido.quantidade_cartas = escolhido.cartas_mao.size();
 
-                    System.out.println(atual.getNome() + " trocou de mão com " + escolhido.getNome() + "! Silêncio na mesa!");
+                    System.out.println(atual.getNome() + " trocou de mão com " + escolhido.getNome() + "!");
                 }
                 break;
 
