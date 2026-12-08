@@ -3,10 +3,10 @@ class JogoDeCarta implements Jogo{
 
     public ArrayList <String> baralho = new ArrayList<>();
     public ArrayList <String> cartas_na_mesa = new ArrayList<>();
-    private ArrayList<Jogador> jogadores = new ArrayList<>();
+    private final ArrayList<Jogador> jogadores = new ArrayList<>();
 
     private boolean jogarNovamente = false;
-    private Scanner scannerJogo = new Scanner(System.in);
+    private final Scanner scannerJogo = new Scanner(System.in);
 
     @Override
     public ArrayList <Jogador> iniciarJogo(){
